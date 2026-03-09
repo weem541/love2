@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>namtan di waaa</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:black;
+color:white;
+overflow:hidden;
+text-align:center;
+}
+
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+max-width:500px;
+}
+
+
+
+button{
+padding:14px 35px;
+border:none;
+border-radius:40px;
+background:#ff4d6d;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+
+#galaxy{
+position:fixed;
+top:0;
+left:0;
+z-index:-2;
+}
+
+
+
+.swiper{
+width:20%;
+height:300px;
+}
+
+.swiper-slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:20px;
+}
+
+
+
+#timer{
+font-size:28px;
+color:pink;
+}
+
+
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="love.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="galaxy"></canvas>
+
+
+
+<div class="page active" id="p1">
+<div class="card">
+<h1>มีอะไรให้อ้วนดู</h1>
+<button onclick="nextPage(2)">ลั่นเลย</button>
+</div>
+</div>
+
+
+<div class="page" id="p2">
+<div class="card">
+<h1 id="typing"></h1>
+<button onclick="nextPage(3)">ลั่นต่อ</button>
+</div>
+</div>
+
+
+
+<div class="page" id="p3">
+
+<div class="swiper">
+<div class="swiper-wrapper">
+
+<div class="swiper-slide">
+<img src="IMG_0201.jpg">
+</div>
+
+<div class="swiper-slide">
+<img src="IMG_0841.jpg">
+</div>
+
+<div class="swiper-slide">
+<img src="IMG_3922.jpg">
+</div>
+
+</div>
+</div>
+
+<button onclick="nextPage(4)">ต่อ</button>
+
+</div>
+
+
+
+<div class="page" id="p4">
+<div class="card">
+<h2>พันช์คุงดิวะ</h2>
+<div id="timer">93 วัน 7 ชั่วโมง 12 นาที 
+</div>
+<button onclick="nextPage(5)">ต่อ</button>
+</div>
+</div>
+
+
+
+<div class="page" id="p5">
+<div class="card">
+<h2>รักมั้ยจ๊ะ</h2>
+<button onclick="nextPage(6)">รัก</button>
+<button id="no">ไม่รัก</button>
+</div>
+</div>
+
+
+
+<div class="page" id="p6">
+<div class="card">
+<h1>เค้ารักเธอมากนะ ❤️</h1>
+<button onclick="fireworks()">กด</button>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script>
+
+
+
+new Swiper('.swiper',{
+loop:true,
+autoplay:{delay:2000}
+})
+
+
+
+function nextPage(n){
+
+document.querySelectorAll(".page").forEach(p=>{
+p.classList.remove("active")
+})
+
+document.getElementById("p"+n).classList.add("active")
+
+if(n==2) typeWriter()
+
+}
+
+
+
+let text="ตุบุ"
+
+let i=0
+
+function typeWriter(){
+
+let el=document.getElementById("typing")
+
+let t=setInterval(()=>{
+
+el.innerHTML+=text[i]
+i++
+
+if(i>=text.length) clearInterval(t)
+
+},60)
+
+}
+
+
+
+let canvas=document.getElementById("galaxy")
+let ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+})
+
+
+let stars=[]
+
+for(let i=0;i<1200;i++){
+
+stars.push({
+x:(Math.random()-0.5)*canvas.width,
+y:(Math.random()-0.5)*canvas.height,
+z:Math.random()*canvas.width
+})
+
+}
+
+
+
+let particles=[]
+
+for(let i=0;i<80;i++){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2+1,
+speed:Math.random()*0.5+0.2
+})
+
+}
+
+function animate(){
+
+ctx.fillStyle="black"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+
+
+for(let s of stars){
+
+s.z-=4
+
+if(s.z<=1)s.z=canvas.width
+
+let k=200/s.z
+let px=s.x*k+canvas.width/2
+let py=s.y*k+canvas.height/2
+
+let size=(1-s.z/canvas.width)*3
+
+ctx.fillStyle="white"
+ctx.beginPath()
+ctx.arc(px,py,size,0,Math.PI*2)
+ctx.fill()
+
+}
+
+
+ctx.fillStyle="rgba(255,255,255,0.4)"
+
+for(let p of particles){
+
+p.y-=p.speed
+
+if(p.y<0){
+p.y=canvas.height
+p.x=Math.random()*canvas.width
+}
+
+ctx.beginPath()
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2)
+ctx.fill()
+
+}
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+function shootingStar(){
+
+let star=document.createElement("div")
+
+star.style.position="fixed"
+star.style.width="2px"
+star.style.height="120px"
+star.style.background="linear-gradient(white,transparent)"
+star.style.transform="rotate(45deg)"
+star.style.left=Math.random()*window.innerWidth+"px"
+star.style.top=Math.random()*window.innerHeight/2+"px"
+star.style.zIndex="-1"
+
+document.body.appendChild(star)
+
+star.animate([
+{transform:"translate(0,0) rotate(45deg)",opacity:1},
+{transform:"translate(800px,800px) rotate(45deg)",opacity:0}
+],{duration:1000})
+
+setTimeout(()=>star.remove(),1000)
+
+}
+
+setInterval(shootingStar,2500)
+
+
+
+setInterval(()=>{
+
+let h=document.createElement("div")
+
+h.className="heart"
+h.innerHTML="❤️"
+
+h.style.left=Math.random()*100+"vw"
+h.style.top="-20px"
+h.style.fontSize=Math.random()*30+20+"px"
+h.style.animationDuration=Math.random()*3+2+"s"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),5000)
+
+},300)
+
+
+
+let start=new Date("2025-12-06 12:30:00")
+
+setInterval(()=>{
+
+let now=new Date()
+let diff=now-start
+
+let days=Math.floor(diff/1000/60/60/24)
+let hours=Math.floor(diff/1000/60/60)%24
+let minutes=Math.floor(diff/1000/60)%60
+let seconds=Math.floor(diff/1000)%60
+
+document.getElementById("timer").innerHTML=
+days+" วัน "+
+hours+" ชั่วโมง "+
+minutes+" นาที "+
+seconds+" วินาที"
+
+},1000)
+
+
+
+let no=document.getElementById("no")
+
+let texts=[
+"ไม่เชื่อ",
+"กดดีๆ",
+"รักหน่อยย",
+"กดรักเถอะะะะะ",
+"เส้าวะะะ"
+]
+
+let ti=0
+
+no.onmouseover=function(){
+
+no.innerHTML=texts[ti%texts.length]
+ti++
+
+no.style.position="absolute"
+no.style.left=Math.random()*90+"vw"
+no.style.top=Math.random()*90+"vh"
+
+}
+
+
+
+function fireworks(){
+
+for(let i=0;i<200;i++){
+
+let heart=document.createElement("div")
+
+heart.innerHTML="💖"
+
+heart.style.position="fixed"
+heart.style.left="50%"
+heart.style.top="50%"
+heart.style.fontSize="30px"
+
+let x=(Math.random()-0.5)*800
+let y=(Math.random()-0.5)*800
+
+heart.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${x}px,${y}px)`,opacity:0}
+],{duration:1500})
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),1500)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
